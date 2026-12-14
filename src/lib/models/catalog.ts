@@ -4,7 +4,7 @@ import type {
   TaskType,
   QualityRequirement,
   ModelTier,
-} from '../../types/optimizer';
+} from '../../types/optimizer.ts';
 
 export const CATALOG_VERSION = '2026-12-14-v1';
 

@@ -1,11 +1,11 @@
 import { z } from 'zod';
-import { getModelById } from '../models/catalog';
+import { getModelById } from '../models/catalog.ts';
 import type {
   ProviderId,
   QualityRequirement,
   TaskType,
   WorkloadInput,
-} from '../../types/optimizer';
+} from '../../types/optimizer.ts';
 
 export const MAX_INTAKE_LENGTH = 2500;
 

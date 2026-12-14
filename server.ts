@@ -410,7 +410,9 @@ app.get(['/api/og/:id', '/api/og/:id.svg'], async (req, res) => {
 });
 
 async function startServer() {
-  const isProd = process.env.NODE_ENV === 'production';
+  const distDir = path.resolve(process.cwd(), 'dist');
+  const distIndex = path.join(distDir, 'index.html');
+  const isProd = process.env.NODE_ENV === 'production' && fs.existsSync(distIndex);
   let vite: Awaited<ReturnType<typeof import('vite').createServer>> | null = null;
 
   if (!isProd) {
@@ -421,7 +423,7 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    app.use(express.static(path.resolve(process.cwd(), 'dist'), { index: false }));
+    app.use(express.static(distDir, { index: false }));
   }
 
   // Dynamic OG injection for /report/:id and SPA fallback for all client routes
@@ -433,7 +435,7 @@ async function startServer() {
 
     try {
       const templatePath = isProd
-        ? path.resolve(process.cwd(), 'dist/index.html')
+        ? distIndex
         : path.resolve(process.cwd(), 'index.html');
       let html = fs.readFileSync(templatePath, 'utf8');
 

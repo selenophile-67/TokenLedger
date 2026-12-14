@@ -1,5 +1,5 @@
 import { Type } from '@google/genai';
-import { MODEL_CATALOG } from '../models/catalog';
+import { MODEL_CATALOG } from '../models/catalog.ts';
 
 const MODEL_MENU = MODEL_CATALOG.map(
   (m) => `- provider: "${m.provider}", modelId: "${m.id}" (${m.name}, tier: ${m.tier})`
