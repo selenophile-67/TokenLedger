@@ -1,0 +1,165 @@
+{
+  "entities": {
+    "PublicReport": {
+      "title": "PublicReport",
+      "description": "Shareable non-PII LLM cost optimization report accessible by unique report ID.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique report identifier",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Report summary title",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "catalogVersion": {
+          "type": "string",
+          "description": "Model pricing catalog verification version",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "routingSimplePct": {
+          "type": "number",
+          "description": "Assumed percentage of requests routed to smaller models (0-100)"
+        },
+        "originalMonthlySpend": {
+          "type": "number",
+          "description": "Baseline monthly API spend in USD"
+        },
+        "optimizedMonthlySpend": {
+          "type": "number",
+          "description": "Optimized monthly API spend before committed capacity in USD"
+        },
+        "monthlySavings": {
+          "type": "number",
+          "description": "Monthly savings in USD"
+        },
+        "annualSavings": {
+          "type": "number",
+          "description": "Projected annual savings in USD"
+        },
+        "savingsPercentage": {
+          "type": "number",
+          "description": "Percentage reduction in spend"
+        },
+        "committedCapacityMonthlySavings": {
+          "type": "number",
+          "description": "Illustrative additional 20% Meterline committed capacity monthly savings"
+        },
+        "workloads": {
+          "type": "array",
+          "description": "List of analyzed workload configurations (non-PII)"
+        },
+        "reportPayload": {
+          "type": "object",
+          "description": "Deterministic cost engine breakdown without PII"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "catalogVersion",
+        "routingSimplePct",
+        "originalMonthlySpend",
+        "optimizedMonthlySpend",
+        "monthlySavings",
+        "annualSavings",
+        "savingsPercentage",
+        "committedCapacityMonthlySavings",
+        "workloads",
+        "reportPayload",
+        "createdAt"
+      ]
+    },
+    "LeadSubmission": {
+      "title": "LeadSubmission",
+      "description": "Private lead and price-alert subscription attached to a saved report. Never readable by clients.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique lead record identifier",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "reportId": {
+          "type": "string",
+          "description": "Referenced PublicReport ID",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User email address",
+          "minLength": 5,
+          "maxLength": 254
+        },
+        "companyName": {
+          "type": "string",
+          "description": "Optional company name",
+          "maxLength": 120
+        },
+        "jobRole": {
+          "type": "string",
+          "description": "Optional job role",
+          "maxLength": 100
+        },
+        "spendingBand": {
+          "type": "string",
+          "description": "Optional monthly LLM spend band",
+          "maxLength": 60
+        },
+        "priceAlertsOptIn": {
+          "type": "boolean",
+          "description": "Whether the user opted into price-change alerts"
+        },
+        "consultationRequested": {
+          "type": "boolean",
+          "description": "Whether the user requested a Meterline committed-capacity consultation"
+        },
+        "consentAccepted": {
+          "type": "boolean",
+          "description": "Explicit user consent acknowledgment"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        }
+      },
+      "required": [
+        "id",
+        "reportId",
+        "email",
+        "priceAlertsOptIn",
+        "consultationRequested",
+        "consentAccepted",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/public_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/PublicReport" },
+      "description": "Publicly shareable non-PII cost optimization reports readable only by exact reportId."
+    },
+    "/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/LeadSubmission" },
+      "description": "Write-only private lead records isolating email and company information from public reports."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "TokenLedger",
+  "description": "Free LLM API cost optimizer by Meterline. Compare multi-provider model tiers, prompt caching, batch pricing, intelligent routing, and committed capacity savings without compromising quality.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

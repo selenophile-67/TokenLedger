@@ -1,0 +1,1735 @@
+# PROJECT: LLM COST OPTIMIZER
+## Product Development, Design, Architecture & Implementation Master Prompt
+
+Act as a senior full-stack developer, AI engineer, product designer, software architect, and startup product strategist.
+
+Your task is to design and develop a complete, production-ready web application for a fictional company called **Meterline**.
+
+The application should be a free, genuinely useful LLM API cost optimization platform that helps developers, engineering teams, founders, and businesses understand their current LLM spending and discover ways to reduce their monthly API expenses without unnecessarily compromising output quality.
+
+This is a product assignment, not merely a coding exercise. Build a polished, functional product that Meterline could realistically launch on Product Hunt.
+
+Choose a memorable product name as part of the implementation. The product name should be distinct from Meterline, brandable, professional, and relevant to AI cost optimization.
+
+---
+
+# 1. PROJECT BACKGROUND AND PROBLEM STATEMENT
+
+Meterline is a fictional company that sells committed-use API capacity for large language models at discounted prices. It also operates a routing gateway that directs each request to the cheapest model capable of handling the task.
+
+Many developers and businesses use expensive frontier models for every API request, including simple classification, extraction, and summarization tasks.
+
+They frequently overlook:
+- Cheaper models that can perform the same tasks.
+- Prompt caching opportunities.
+- Batch API pricing.
+- Intelligent model routing.
+- Committed-use API capacity discounts.
+
+Consequently, their API expenses continue increasing, while they lack the time and expertise to investigate alternative models and pricing strategies.
+
+### The product's objective
+
+Build an application that allows users to:
+
+1. Describe their existing LLM API workload.
+2. Calculate their current monthly API expenditure.
+3. Identify cheaper models suitable for their workloads.
+4. Discover potential savings through model downgrading, prompt caching, batch processing, intelligent routing, and committed capacity.
+5. View a transparent breakdown of potential monthly and annual savings.
+6. Save and share their personalized cost optimization report.
+7. Connect with Meterline when substantial savings opportunities are identified.
+
+The application must remain useful even if the AI-powered intake feature is unavailable.
+
+---
+
+# 2. TARGET USERS
+
+Design the application primarily for:
+
+- Software developers working with LLM APIs.
+- AI engineers and machine learning engineers.
+- Startup founders building AI-powered products.
+- Technical co-founders.
+- Engineering managers.
+- CTOs and technical decision-makers.
+- Companies operating customer support bots, AI agents, RAG applications, classification pipelines, and automated content processing systems.
+
+The interface should be understandable to both technically experienced users and founders who are not deeply familiar with token pricing.
+
+Prioritize clarity, transparency, usability, and trust.
+
+---
+
+# 3. TECHNOLOGY STACK AND ARCHITECTURE
+
+Use a modern, maintainable, production-oriented technology stack.
+
+### Frontend
+- Next.js with React.
+- TypeScript.
+- Tailwind CSS.
+- shadcn/ui or equivalent accessible UI primitives.
+- Recharts or another suitable charting library.
+- Lucide icons.
+- Responsive layouts.
+
+### Backend
+Use Next.js server-side routes, server actions, or serverless functions for sensitive operations.
+
+### Database
+Use Supabase with PostgreSQL for:
+- Saved reports.
+- Lead information.
+- Report metadata.
+- Email preferences.
+- Price-change alert subscriptions, if implemented.
+
+Firebase, Cloudflare D1, Neon, or another PostgreSQL implementation is also acceptable if justified in ARCHITECTURE.md.
+
+### AI integration
+- Integrate an LLM API through a server-side endpoint.
+- Use structured JSON output.
+- Validate all AI-generated information against a defined TypeScript schema.
+- Never expose API keys in frontend code.
+
+### Email service
+Use Resend, Postmark, or Amazon SES free tier for transactional emails.
+
+### Deployment
+Deploy the application using Vercel, Netlify, Cloudflare Pages, Render, Fly.io, or an equivalent platform.
+
+The complete application must work through its deployed public URL.
+
+Do not use Wix, Webflow, Framer, Bubble, or prebuilt dashboard templates.
+
+TypeScript is strongly preferred.
+
+---
+
+# 4. UI/UX AND VISUAL DESIGN
+
+Create a premium SaaS-style interface that looks like a real commercial product.
+
+The design should communicate:
+- Financial clarity.
+- Technical reliability.
+- Intelligence.
+- Transparency.
+- Simplicity.
+- Professionalism.
+
+### Visual direction
+
+Use a clean, modern, minimal interface with:
+- A professional light theme as the primary experience.
+- An optional dark theme.
+- A restrained color palette.
+- Clear typography and strong visual hierarchy.
+- Subtle gradients where appropriate.
+- Soft shadows and rounded cards.
+- Consistent spacing.
+- Smooth but restrained transitions.
+- Helpful tooltips and contextual explanations.
+- Accessible form controls.
+- Loading skeletons and meaningful empty states.
+
+Use green for savings and positive outcomes, but do not use color alone to communicate important information.
+
+Avoid unnecessary animations, overcrowded dashboards, excessive gradients, and decorative elements that interfere with usability.
+
+### Responsive design
+
+The application must work properly on:
+- Desktop computers.
+- Laptops.
+- Tablets.
+- Mobile phones.
+
+Pay particular attention to form usability, chart readability, navigation, and report sharing on mobile devices.
+
+---
+
+# 5. LANDING PAGE
+
+Create an attractive landing page that immediately explains the problem and value proposition.
+
+### Navigation bar
+
+Include:
+- Product logo and name.
+- How It Works.
+- Features.
+- Pricing (Free).
+- FAQ.
+- Primary CTA: Analyze My LLM Costs.
+
+Include a responsive mobile navigation menu.
+
+### Hero section
+
+Create a compelling hero headline containing no more than 10 words.
+
+The subheadline must contain no more than 25 words.
+
+Communicate that users can discover how much they are overspending on LLM APIs and identify cheaper alternatives without compromising their quality requirements.
+
+Include:
+- Primary CTA: Analyze My LLM Costs.
+- Secondary CTA: See How It Works.
+- A visually attractive preview of an example cost optimization report.
+
+### Problem section
+
+Explain common sources of unnecessary LLM expenditure:
+- Using expensive models for simple tasks.
+- Repeatedly sending identical system prompts.
+- Ignoring batch processing.
+- Failing to route simple requests to smaller models.
+- Missing committed-capacity discounts.
+
+### How It Works section
+
+Show a simple three-step workflow:
+
+1. Describe Your Workload.
+2. Analyze Your Spending.
+3. Discover Your Savings.
+
+### Features section
+
+Showcase:
+- Multi-provider model comparison.
+- AI-powered workload extraction.
+- Deterministic cost calculations.
+- Prompt caching analysis.
+- Batch pricing optimization.
+- Intelligent model routing.
+- Shareable cost reports.
+- Savings recommendations.
+
+### Trust section
+
+Explain that:
+- Calculations are deterministic.
+- Pricing is sourced from official provider documentation.
+- Recommendations are based on documented quality tiers.
+- Users review AI-extracted information before calculations.
+- Users do not need an account to analyze their workload.
+
+If displaying testimonials, usage statistics, or customer logos that are not real, explicitly label them as illustrative or mocked. Never invent actual customers or endorsements.
+
+### FAQ
+
+Include at least five questions, including:
+
+1. Is my data stored?
+2. How accurate is this?
+3. Does this tool change my existing API configuration?
+4. Which LLM providers are supported?
+5. Is this tool free?
+
+---
+
+# 6. MVP FEATURE 1: MULTI-LINE WORKLOAD INPUT
+
+This is the foundation of the application.
+
+Users must be able to describe multiple independent LLM workloads.
+
+For example:
+- Customer support chatbot using an expensive frontier model.
+- Nightly ticket classification using another model.
+- Document summarization using a third model.
+- An AI coding assistant using a different provider.
+
+Each workload must be represented as an independent line.
+
+### Model provider support
+
+Support at least six providers:
+
+1. OpenAI.
+2. Anthropic.
+3. Google Gemini.
+4. Mistral.
+5. DeepSeek.
+6. At least one hosted open-weight model provider, such as Groq or Together AI.
+
+For each provider, include:
+- Flagship model.
+- Mid-tier model.
+- Smallest or most economical model.
+
+Use models that are actually available as of the submission week.
+
+Do not use invented model names, prices, or outdated pricing data.
+
+Store model information in a maintainable centralized model catalog.
+
+Each model should have:
+- Provider.
+- Model name.
+- Model identifier.
+- Input token price.
+- Output token price.
+- Supported context information, where available.
+- Quality classification.
+- Caching support and pricing.
+- Batch pricing eligibility.
+- Pricing source.
+- Date last verified.
+
+### Workload input fields
+
+Each workload line must collect:
+
+**A. Current provider and model**
+- Provider selection dropdown.
+- Model selection dropdown.
+- Dynamically filter models according to the selected provider.
+
+**B. Requests per month**
+- Numeric input.
+- Positive integers only.
+- Appropriate validation.
+
+**C. Average input tokens per request**
+- Numeric input.
+- Must not accept negative values.
+
+**D. Average output tokens per request**
+- Numeric input.
+- Must not accept negative values.
+
+**E. Task type**
+
+Provide these six options:
+
+- Chat.
+- Classification / Extraction.
+- Summarization.
+- Code Generation.
+- RAG / Q&A.
+- Agentic / Multi-step.
+
+**F. Quality requirement**
+
+Provide three options:
+
+1. Must stay frontier.
+2. Good enough is fine.
+3. Cheapest that works.
+
+Explain what each option means through tooltips or short descriptions.
+
+**G. Repeated input prefix percentage**
+
+Ask users what percentage of their input tokens consists of repeated prefixes, such as:
+- System prompts.
+- Shared instructions.
+- Repeated context.
+- Common templates.
+
+This information is needed for prompt caching calculations.
+
+**H. Batch-eligible requests**
+
+Ask what percentage of requests can wait up to 24 hours.
+
+This information is needed for batch pricing calculations.
+
+### Multiple workload management
+
+Allow users to:
+- Add a workload line.
+- Edit an existing workload.
+- Delete a workload.
+- Duplicate a workload.
+- View a consolidated summary.
+
+Display individual workload cards with clear labels and editable fields.
+
+### Form persistence
+
+Form state must persist across page reloads.
+
+Use appropriate browser persistence, such as localStorage, with sensible validation and versioning.
+
+Do not require login.
+
+Include:
+- Clear all workloads.
+- Reset form.
+- Validation messages.
+- Helpful placeholder examples.
+- An option to load realistic sample data.
+
+The cost engine must only run after the user has reviewed and confirmed valid workload data.
+
+---
+
+# 7. MVP FEATURE 2: PLAIN-ENGLISH AI WORKLOAD INTAKE
+
+This is the required AI feature.
+
+Users should not have to understand token counts and pricing terminology before using the application.
+
+Provide a prominent natural-language input area where users can describe their workloads in everyday language.
+
+### Example input
+
+"We run a customer support chatbot using GPT-4-class models, approximately 40,000 conversations per month. It uses a long system prompt and generates moderately sized responses. We also run a nightly job that classifies around 200,000 support tickets."
+
+Users may also mention:
+- Provider.
+- Model.
+- Number of requests.
+- Input/output token estimates.
+- Task type.
+- Repeated prompt percentage.
+- Quality requirements.
+- Batch eligibility.
+
+### AI extraction workflow
+
+1. User enters a natural-language workload description.
+2. The description is sent to a server-side AI endpoint.
+3. The LLM extracts structured workload information.
+4. The output is returned as JSON.
+5. Validate the JSON against a strict schema in code.
+6. Map the extracted data to the workload input structure.
+7. Display all extracted values in editable workload cards.
+8. Clearly mark values that were inferred or estimated.
+9. Ask the user to review and confirm the information.
+10. Only after confirmation should the cost calculation begin.
+
+### Required extraction schema
+
+Create a structured schema containing:
+
+- Provider.
+- Model.
+- Monthly request volume.
+- Average input tokens.
+- Average output tokens.
+- Task type.
+- Quality requirement.
+- Repeated prefix percentage.
+- Batch-eligible request percentage.
+- Inferred field indicators.
+- Missing information.
+- Extraction confidence or uncertainty indicators.
+
+The model must never silently fabricate unknown information.
+
+If a user does not provide a token count, mark it as inferred or unknown and allow the user to supply or edit an estimate.
+
+Use safe defaults only when clearly disclosed.
+
+### Error handling
+
+If the LLM:
+- Fails.
+- Times out.
+- Returns invalid JSON.
+- Produces data that does not match the schema.
+- Returns unsupported providers or models.
+
+Then:
+- Show a clear error message.
+- Preserve the original natural-language description.
+- Allow the user to continue using the manual workload form.
+- Never block the application because AI is unavailable.
+
+The application must remain fully functional with the AI feature turned off.
+
+### Important AI restriction
+
+Use an LLM only for converting natural-language descriptions into structured workload data.
+
+Do not use an LLM for:
+- Calculating token costs.
+- Calculating savings.
+- Selecting recommendations through unstructured model opinions.
+- Generating pricing data.
+- Producing financial calculations.
+
+All calculations and recommendation logic must use deterministic, testable application code.
+
+Store every complete AI prompt and output schema in PROMPTS.md.
+
+---
+
+# 8. MVP FEATURE 3: DETERMINISTIC COST OPTIMIZATION ENGINE
+
+This is the most technically important component.
+
+Build a centralized, reusable, independently testable cost calculation engine.
+
+All calculations must be deterministic.
+
+### A. Current monthly expenditure
+
+For each workload:
+
+Input cost:
+
+Monthly requests × Average input tokens × Input price per token.
+
+Output cost:
+
+Monthly requests × Average output tokens × Output price per token.
+
+Total monthly cost:
+
+Input cost + Output cost.
+
+Use published provider prices per million tokens and convert them correctly.
+
+For example:
+
+Input price per token = Published input price per 1M tokens / 1,000,000.
+
+Maintain full precision internally and round only for presentation.
+
+Calculate:
+- Input expenditure.
+- Output expenditure.
+- Total expenditure per workload.
+- Combined monthly expenditure.
+- Projected annual expenditure.
+
+### B. Model downgrade recommendations
+
+Find the cheapest alternative models whose quality tier satisfies the user's requirements for the relevant task type.
+
+Build a comparison engine that evaluates:
+- Task type.
+- Quality requirement.
+- Model quality tier.
+- Input pricing.
+- Output pricing.
+- Model availability.
+- Provider capabilities.
+
+If the requirement is "Must stay frontier", do not recommend an unqualified smaller model.
+
+If the requirement is "Good enough is fine", allow suitable mid-tier models.
+
+If the requirement is "Cheapest that works", consider economical models that meet the documented minimum quality tier.
+
+For each recommendation, provide:
+- Current model.
+- Recommended model.
+- Current monthly cost.
+- Estimated recommended monthly cost.
+- Monthly savings.
+- Percentage savings.
+- One-sentence explanation.
+
+### C. Prompt caching optimization
+
+Identify the savings available from repeated input prefixes.
+
+Use the actual prompt caching prices of each supported provider.
+
+Consider:
+- Percentage of input tokens repeated.
+- Cache write pricing.
+- Cache read pricing.
+- Cache eligibility.
+- Minimum cacheable token requirements.
+- Provider-specific caching rules.
+- Cache creation or storage costs, where applicable.
+
+Do not assume every provider implements caching identically.
+
+Calculate savings using provider-specific pricing and clearly disclose assumptions.
+
+### D. Batch pricing optimization
+
+Identify the portion of requests that can tolerate a delay of up to 24 hours.
+
+Calculate the potential savings using actual provider batch pricing.
+
+Consider:
+- Batch eligibility.
+- Eligible request percentage.
+- Provider-specific discounts.
+- Whether the selected model supports batch processing.
+- Relevant provider restrictions.
+
+Do not apply batch discounts to ineligible workloads.
+
+### E. Intelligent model routing
+
+Introduce an intelligent routing optimization scenario.
+
+The idea is to route simpler requests to smaller, cheaper models while leaving complex requests on the original model.
+
+For example:
+- 70% of simple requests go to a smaller model.
+- 30% of more complex requests remain on the existing model.
+
+Use an explicitly stated assumed split, explain why it is reasonable, and make the assumption editable where practical.
+
+Calculate the resulting cost and savings.
+
+Do not present routing savings as guaranteed quality-equivalent savings without evidence.
+
+### F. Meterline committed-capacity discount
+
+Simulate Meterline's committed-capacity offering.
+
+Apply a flat 20% discount on list pricing.
+
+Clearly state:
+
+"Illustrative assumption: Meterline committed capacity is modeled as 20% below applicable list pricing."
+
+Calculate the additional savings available through this discount.
+
+Keep this as a separate scenario or clearly identified additional lever.
+
+### G. Prevent double-counting of savings
+
+This requirement is extremely important.
+
+The engine must never add overlapping savings as if they were independent.
+
+For example:
+- Do not calculate caching savings on a model that has already been replaced through model downgrade.
+- Do not apply a batch discount to traffic that is already excluded or otherwise ineligible.
+- Do not apply the same routing or pricing discount multiple times.
+- Do not count the same request volume in multiple optimization scenarios.
+
+Implement a clearly documented optimization sequence.
+
+Recommended calculation sequence:
+
+1. Establish the original baseline cost.
+2. Evaluate model downgrade.
+3. Apply eligible prompt caching to the selected model.
+4. Apply batch pricing to eligible traffic.
+5. Evaluate intelligent routing for eligible traffic.
+6. Apply the illustrative committed-capacity discount to the resulting applicable spend.
+
+Document why this sequence is used.
+
+The engine should calculate each stage against the remaining eligible cost base, rather than summing independent hypothetical savings.
+
+Where optimization levers interact, make the chosen assumptions explicit and prevent overlapping savings.
+
+### H. Cost engine output
+
+Return a structured result containing:
+- Original monthly expenditure.
+- Optimized monthly expenditure.
+- Annualized expenditure.
+- Monthly savings.
+- Annual savings.
+- Savings percentage.
+- Individual lever contributions.
+- Per-workload results.
+- Recommended model options.
+- Calculation assumptions.
+- Pricing references.
+- Warnings and ineligible optimizations.
+
+### I. Model quality tiers
+
+Create MODEL_TIERS.md.
+
+Group models into quality tiers separately for each task type.
+
+Every model placement must have supporting evidence from:
+- Public benchmarks.
+- Public leaderboards.
+- Official provider documentation.
+
+Explain cases where engineering judgment was required.
+
+Never justify a recommendation with statements such as "Model X is better" without supporting evidence.
+
+### J. Pricing accuracy
+
+Create PRICING_SOURCES.md.
+
+Every price used by the engine must reference an official pricing URL and verification date.
+
+Include:
+- Model input price.
+- Model output price.
+- Prompt caching write price.
+- Prompt caching read price.
+- Batch pricing.
+- Other applicable pricing rules.
+
+Use the exact model pricing structure published by each provider.
+
+Do not invent or fabricate prices.
+
+If a pricing value cannot be verified, clearly mark it unavailable and exclude the corresponding optimization rather than presenting an unsupported estimate.
+
+---
+
+# 9. MVP FEATURE 4: COST OPTIMIZATION RESULTS PAGE
+
+This is the most visually important page in the application.
+
+Users should immediately understand how much they currently spend, how much they could save, and what changes would produce those savings.
+
+Make the results page visually impressive, screenshot-friendly, and easy to share.
+
+### A. Main financial summary
+
+Display three prominent metric cards:
+
+1. Current Monthly Spend.
+2. Optimized Monthly Spend.
+3. Potential Annual Savings.
+
+Also display:
+- Monthly savings.
+- Savings percentage.
+- Estimated annual expenditure before optimization.
+- Estimated annual expenditure after optimization.
+
+Use large, readable figures.
+
+Do not display fabricated savings.
+
+### B. Per-workload breakdown
+
+For every workload, show:
+
+- Workload name or task.
+- Current provider.
+- Current model.
+- Current monthly cost.
+- Recommended model.
+- Optimized monthly cost.
+- Monthly savings.
+- Savings percentage.
+- One-sentence explanation.
+
+### C. Top three model alternatives
+
+For each workload, compare the top three suitable model options.
+
+Include:
+- Model name.
+- Provider.
+- Estimated monthly cost.
+- Quality tier.
+- Relative pricing.
+- Key trade-off.
+- Reason for recommendation.
+
+Only include options that satisfy the workload's documented quality requirement.
+
+If fewer than three suitable models exist, show the available options and explain why.
+
+### D. Savings contribution chart
+
+Create an attractive interactive chart that displays how much each optimization lever contributes:
+
+- Model downgrade.
+- Prompt caching.
+- Batch processing.
+- Intelligent routing.
+
+Show committed-capacity savings separately so the user can distinguish Meterline's additional offering from the other optimization strategies.
+
+Use a waterfall chart or another appropriate visualization to avoid implying that overlapping hypothetical savings are additive.
+
+Provide tooltips with exact values and explanations.
+
+### E. Savings recommendations
+
+Create a dedicated section containing actionable recommendations.
+
+Examples:
+- Switch suitable classification tasks to a smaller model.
+- Enable prompt caching for repeated system prompts.
+- Move eligible workloads to batch processing.
+- Introduce intelligent model routing.
+- Consider Meterline committed capacity.
+
+Each recommendation must show:
+- Expected impact.
+- Reason.
+- Relevant workload.
+- Assumptions.
+- Supporting information.
+
+### F. High-savings scenario
+
+If potential savings exceed $1,000 per month:
+
+Prominently introduce Meterline as an option for capturing additional savings.
+
+Include:
+- A clear explanation of committed capacity.
+- The modeled additional 20% discount.
+- A CTA to discuss API capacity requirements.
+- A way to request a consultation.
+
+### G. Low-savings scenario
+
+If potential savings are below $50 per month, or the current setup is already efficient:
+
+Be honest.
+
+Tell users that their setup is already relatively efficient or that the identified savings opportunities are limited.
+
+Do not exaggerate savings.
+
+Offer:
+
+"Get notified when prices drop for your LLM stack."
+
+Provide an email signup for price-change alerts.
+
+### H. Report sharing
+
+Provide:
+- Share report button.
+- Copy report URL button.
+- Download report as PDF, if implemented.
+- Clear report summary.
+- Social sharing options where practical.
+
+The results page must look polished when shared as a screenshot.
+
+---
+
+# 10. MVP FEATURE 5: EMAIL LEAD CAPTURE, STORAGE AND ABUSE PROTECTION
+
+Users must see their results before being asked for an email address.
+
+Do not force registration or authentication before analysis.
+
+### A. Email capture
+
+After displaying results, allow users to save their report by entering:
+
+Required:
+- Email address.
+
+Optional:
+- Company name.
+- Job role.
+- Monthly LLM spending band.
+
+Validate email addresses.
+
+Provide appropriate consent and privacy messaging.
+
+### B. Database storage
+
+Use a real backend database such as Supabase, Firebase, Cloudflare D1, Neon, or PostgreSQL.
+
+Store:
+- Unique report ID.
+- Workload data.
+- Optimization results.
+- Relevant calculation assumptions.
+- Pricing/model catalog version or references.
+- Email, when voluntarily provided.
+- Optional company details.
+- Report creation timestamp.
+- Price-alert subscription preference, if applicable.
+
+Use appropriate access controls.
+
+Do not expose private lead information through public report endpoints.
+
+### C. Transactional email
+
+Integrate Resend, Postmark, or SES.
+
+After a user saves a report:
+
+1. Store the report in the backend.
+2. Generate its unique public URL.
+3. Send a confirmation email.
+4. Include the report link.
+5. Include a short summary of the user's savings opportunities.
+
+Create an attractive, responsive email template.
+
+Handle email delivery failures without losing the saved report.
+
+### D. Abuse protection
+
+Implement protection for both:
+- Lead submission endpoint.
+- AI intake endpoint.
+
+Required protections:
+
+1. Rate limiting per IP.
+2. Maximum natural-language input length.
+3. Strict request validation.
+4. Server-side API key management.
+5. Hard daily LLM spend cap of $5.
+
+It must not be possible for visitors to run up more than $5 per day on the application's LLM API key.
+
+Document:
+- How the rate limit works.
+- How input length is restricted.
+- How daily spend is tracked.
+- How the cap is enforced.
+- What happens when the cap is reached.
+
+When the daily cap is reached:
+- Stop further LLM requests.
+- Display a clear message.
+- Allow manual workload entry.
+- Do not interrupt the rest of the application.
+
+Use server-side enforcement, not merely frontend checks.
+
+---
+
+# 11. MVP FEATURE 6: SHAREABLE PUBLIC RESULT URL
+
+Each generated report must receive a unique public URL.
+
+Example:
+
+/report/unique-report-id
+
+Users should be able to share their reports through social media, messaging platforms, or direct links.
+
+### Public report requirements
+
+Display:
+- Current models.
+- Request volumes.
+- Workload descriptions.
+- Current monthly expenditure.
+- Optimized monthly expenditure.
+- Monthly savings.
+- Annual savings.
+- Optimization breakdown.
+- Relevant recommendations.
+
+### Privacy protection
+
+The public version must never expose:
+- User email address.
+- Company name.
+- Personally identifiable lead information.
+
+Only share relevant workload, model, volume, and savings information.
+
+Implement safe public report access and appropriate data serialization.
+
+### Open Graph metadata
+
+Generate a dynamic Open Graph image for each report.
+
+The image should include:
+- Product branding.
+- Main savings figure.
+- Monthly or annual savings label.
+- A visually attractive financial summary.
+
+Include:
+- og:title.
+- og:description.
+- og:image.
+- og:url.
+- Twitter/X card metadata.
+
+The generated image must work when shared on:
+- LinkedIn.
+- X.
+- WhatsApp.
+- Facebook.
+- Other platforms that support link previews.
+
+Treat this feature as an important growth mechanism.
+
+---
+
+# 12. BONUS FEATURES — ONLY AFTER ALL SIX MVP FEATURES WORK
+
+Do not prioritize bonus features over the mandatory MVP.
+
+Once the complete MVP is functional, consider adding:
+
+### A. Live model spot-check
+
+Allow users to paste one real prompt.
+
+Show:
+- Current model's response.
+- Recommended model's response.
+- A side-by-side comparison.
+
+Cap usage tightly to control LLM costs.
+
+Clearly warn users before sending their prompt to an external model provider.
+
+### B. Usage CSV import
+
+Allow users to upload usage CSV files exported from:
+- OpenAI console.
+- Anthropic console.
+
+Parse the file and automatically populate workload information.
+
+Validate uploaded data and provide a review screen.
+
+### C. Price-change alerts
+
+Allow users to subscribe to price updates.
+
+When a provider changes pricing:
+- Recalculate saved reports.
+- Identify changed savings opportunities.
+- Notify affected users by email.
+
+### D. Embeddable widget
+
+Create a lightweight JavaScript embed script that bloggers and publishers can add to their websites.
+
+### E. Launch announcement
+
+Create a short launch blog post or X thread explaining:
+- The problem.
+- The product.
+- Its key features.
+- The value proposition.
+- A CTA to try the tool.
+
+---
+
+# 13. SECURITY, PERFORMANCE AND ACCESSIBILITY
+
+Follow production-oriented engineering practices.
+
+### Security
+
+- No secrets in GitHub.
+- No API keys in client-side bundles.
+- Validate every API request.
+- Validate all LLM responses.
+- Protect database operations.
+- Prevent unauthorized report modification.
+- Sanitize user-provided text.
+- Implement rate limiting.
+- Restrict excessive API usage.
+- Protect against malformed requests.
+- Use environment variables for secrets.
+
+### Accessibility
+
+Follow WCAG accessibility principles.
+
+Ensure:
+- Semantic HTML.
+- Keyboard navigation.
+- Visible focus indicators.
+- Accessible form labels.
+- Appropriate color contrast.
+- Screen-reader-friendly controls.
+- Accessible chart descriptions.
+- Meaningful error messages.
+
+### Lighthouse requirements
+
+On the deployed URL, target at least:
+
+- Performance: 85.
+- Accessibility: 90.
+- Best Practices: 90.
+
+Test the mobile experience.
+
+---
+
+# 14. REQUIRED TESTING
+
+Create automated tests and document them in TESTS.md.
+
+Minimum requirement: 8 automated tests.
+
+At least five must test the cost engine.
+
+At least two must test LLM output validation.
+
+Recommended test coverage:
+
+1. Correct current monthly input/output cost calculation.
+2. Correct model downgrade savings.
+3. Correct prompt caching savings.
+4. Correct batch pricing savings.
+5. Proof that interacting optimization levers do not double-count savings.
+6. Correct routing calculation.
+7. Invalid LLM JSON is rejected.
+8. LLM output violating the schema is rejected.
+
+Also test:
+- Negative token counts.
+- Invalid percentages.
+- Missing provider/model.
+- Zero requests.
+- Unsupported models.
+- Unavailable pricing.
+- Low-savings scenarios.
+- High-savings scenarios.
+- Public report privacy.
+- Daily LLM spend cap.
+
+Use Vitest or Jest for unit tests and an appropriate integration-testing framework where needed.
+
+Tests must be executable, not merely documented.
+
+---
+
+# 15. GITHUB AND CONTINUOUS INTEGRATION
+
+Create a public GitHub repository containing the complete application and all required documentation.
+
+Use Conventional Commits.
+
+Examples:
+
+- feat: add multi-provider workload input
+- feat: implement natural-language workload extraction
+- feat: build deterministic cost optimization engine
+- feat: add shareable optimization reports
+- fix: prevent overlapping caching and downgrade savings
+- test: add cost engine calculation coverage
+- docs: document model pricing sources
+- chore: configure GitHub Actions
+
+### Git history requirements
+
+The assignment requires commits on at least five distinct calendar days within the six-day assignment window.
+
+Start development early.
+
+Make meaningful commits throughout the week.
+
+Do not create a single large commit containing the entire application.
+
+GitHub Actions must execute on every push to main.
+
+Create:
+
+.github/workflows/ci.yml
+
+The workflow must run:
+1. Lint.
+2. Type checking.
+3. Automated tests.
+
+The latest commit must have green CI checks.
+
+---
+
+# 16. REQUIRED ROOT-LEVEL DOCUMENTATION FILES
+
+All the following files must exist at the root of the public GitHub repository.
+
+Use the exact filenames.
+
+## A. README.md
+
+Include:
+- Two to three sentences explaining what was built and who it serves.
+- At least three screenshots.
+- Demo video link.
+- Quick start instructions.
+- Installation steps.
+- Local development instructions.
+- Deployment instructions.
+- Required environment variables.
+- Deployed application URL.
+- A Decisions section containing five engineering/product trade-offs and explanations.
+
+## B. ARCHITECTURE.md
+
+Include:
+- System architecture diagram using Mermaid or ASCII.
+- Data flow from natural-language input to final report.
+- Technology stack selection and justification.
+- How LLM cost and latency are controlled.
+- How sensitive information is protected.
+- How the system would be scaled to 10,000 reports per day.
+
+## C. BUILD_LOG.md
+
+This is particularly important.
+
+Create six dated entries, one for each assignment day.
+
+Use exactly this format:
+
+## Day 1 — YYYY-MM-DD
+
+**Hours worked:** X
+
+**Shipped today:** ...
+
+**Learned:** ...
+
+**Stuck on:** ...
+
+**Tomorrow:** ...
+
+Repeat for all six days.
+
+If a day was not worked:
+
+**Hours worked:** 0
+
+Include an honest one-line explanation.
+
+Never fabricate development activity or commit history.
+
+## D. RETRO.md
+
+Answer all five questions.
+
+Each answer must contain 150–400 words.
+
+1. What was the hardest bug you encountered, how did you investigate it, and how did you resolve it?
+
+2. Which decision did you reverse during the week, and what changed your mind?
+
+3. How did your natural-language intake prompt evolve? Include an input that broke an early version and explain the fix.
+
+4. How did you use AI coding tools? Identify the tools, what you used them for, what you did not trust them with, and one occasion when an AI tool was wrong and you caught it.
+
+5. Rate yourself from 1 to 10 on:
+   - Discipline.
+   - Code quality.
+   - Design sense.
+   - Problem-solving.
+   - Product thinking.
+
+Provide one sentence explaining each rating.
+
+These answers must reflect actual development experiences, not invented stories.
+
+## E. TESTS.md
+
+List every automated test.
+
+For each test include:
+- Test filename.
+- What it covers.
+- How to run it.
+
+Include at least eight working automated tests, following the required coverage.
+
+## F. .github/workflows/ci.yml
+
+Configure GitHub Actions to run:
+- Lint.
+- Type checking.
+- Automated tests.
+
+Trigger the workflow on every push to main.
+
+## G. PRICING_SOURCES.md
+
+Document every model price and optimization-related price.
+
+Use the following format:
+
+## Anthropic
+
+- Model: input $X / output $Y per 1M tokens — official pricing URL — checked YYYY-MM-DD.
+- Prompt caching: write $X / read $Y per 1M tokens — official URL — checked YYYY-MM-DD.
+
+Repeat for every supported provider and relevant pricing feature.
+
+Use official sources and actual verification dates.
+
+## H. MODEL_TIERS.md
+
+Document quality tiers for every supported task type.
+
+For each model placement include:
+- Model name.
+- Provider.
+- Task type.
+- Quality tier.
+- Supporting benchmark, leaderboard, or official documentation link.
+- Explanation of the placement.
+- Any engineering judgment involved.
+
+## I. PROMPTS.md
+
+Include:
+- Complete AI intake system prompt.
+- Complete user prompt template.
+- Expected JSON output schema.
+- Validation rules.
+- Explanation of prompt design decisions.
+- Examples of successful inputs.
+- Examples of problematic inputs.
+- What prompt approaches were tested and did not work.
+
+## J. GTM.md
+
+Write 300–700 words.
+
+Include:
+
+1. Exact target customer: a specific job title at a specific company stage, not a vague category.
+2. The moment when that customer needs this product.
+3. What they would search for at that moment.
+4. Specific online communities, newsletters, Discord servers, and X communities where they spend time.
+5. A concrete strategy for acquiring the first 100 users within 30 days without paid advertising.
+6. One distribution channel available only to Meterline.
+7. What successful first-week metrics would look like.
+
+## K. UNIT_ECONOMICS.md
+
+Write 300–700 words.
+
+Include:
+
+1. Estimated value of a converted customer to Meterline.
+2. Assumptions about contract size and gross margin.
+3. Customer acquisition cost for every channel in the GTM strategy.
+4. Required conversion rates from report to call booked to paying customer.
+5. What must happen for the product to generate $1 million ARR within 18 months.
+6. Actual numerical calculations and assumptions.
+
+Show the math. Rough but defensible estimates are better than unsupported claims.
+
+## L. CUSTOMER_CONVERSATIONS.md
+
+Document three real customer conversations.
+
+Each conversation must last approximately 10–15 minutes.
+
+Interview:
+- Developers.
+- Startup founders.
+- Engineering leads.
+- Other people who pay for LLM APIs.
+
+Each conversation must contain 150–300 words and include:
+- Name or initials.
+- Job role.
+- Company stage.
+- Approximate monthly LLM spending.
+- At least three direct quotes.
+- Most surprising observation.
+- What the conversation changed in the product.
+
+These must be actual conversations with real people.
+
+Do not invent participants, quotations, interviews, or findings. If conversations have not yet happened, clearly identify the document as pending rather than presenting fabricated research.
+
+## M. LANDING_COPY.md
+
+Include:
+- Hero headline of 10 words or fewer.
+- Subheadline of 25 words or fewer.
+- Primary CTA.
+- Social proof block, clearly marked as mocked if illustrative.
+- FAQ containing five real questions.
+
+The FAQ must include:
+- Is my data stored?
+- How accurate is this?
+
+## N. METRICS.md
+
+Write 200–500 words.
+
+Include:
+- North Star metric and justification.
+- Three input metrics that influence it.
+- What should be instrumented first.
+- What metric would cause the company to change direction.
+
+Choose metrics suitable for a lead-generation product that customers may use only a few times per year.
+
+Do not use Daily Active Users as the North Star metric.
+
+---
+
+# 17. PRODUCT ANALYTICS AND BUSINESS THINKING
+
+Think of the application as a lead-generation product, not just a free calculator.
+
+Track meaningful product events such as:
+
+- Landing page visit.
+- Workload started.
+- Workload line added.
+- AI intake attempted.
+- AI intake successful.
+- Manual fallback used.
+- Cost report generated.
+- Report saved.
+- Share URL opened.
+- Email signup completed.
+- High-savings lead identified.
+- Consultation CTA clicked.
+- Price-alert subscription completed.
+
+Use privacy-conscious analytics.
+
+Measure:
+- Workload-to-report conversion.
+- Report-to-email conversion.
+- Report sharing.
+- High-savings lead generation.
+- Consultation conversion.
+- Qualified lead rate.
+
+Do not collect unnecessary personal information.
+
+---
+
+# 18. SUGGESTED APPLICATION STRUCTURE
+
+Organize the project into modular, maintainable components.
+
+Suggested structure:
+
+src/
+  app/
+    page.tsx
+    layout.tsx
+    analyze/
+      page.tsx
+    report/
+      [id]/
+        page.tsx
+    api/
+      intake/
+        route.ts
+      reports/
+        route.ts
+      leads/
+        route.ts
+      og/
+        route.tsx
+
+  components/
+    layout/
+    navigation/
+    landing/
+    workload/
+    intake/
+    results/
+    charts/
+    recommendations/
+    lead-capture/
+    report/
+    shared/
+
+  lib/
+    ai/
+      prompts.ts
+      schema.ts
+      intake.ts
+
+    calculator/
+      cost-engine.ts
+      model-downgrade.ts
+      caching.ts
+      batch.ts
+      routing.ts
+      committed-capacity.ts
+      optimizer.ts
+
+    models/
+      catalog.ts
+      providers.ts
+      pricing.ts
+      quality-tiers.ts
+
+    database/
+      supabase.ts
+      reports.ts
+      leads.ts
+
+    security/
+      rate-limit.ts
+      spend-cap.ts
+      validation.ts
+
+    email/
+      templates/
+      send-report.ts
+
+    utils/
+
+  types/
+    workload.ts
+    model.ts
+    pricing.ts
+    report.ts
+
+  tests/
+    calculator/
+    ai/
+    security/
+    integration/
+
+public/
+  images/
+  icons/
+
+.github/
+  workflows/
+    ci.yml
+
+Keep business logic separate from UI components.
+
+Avoid enormous components, duplicated calculations, hardcoded pricing across multiple files, and unnecessary dependencies.
+
+---
+
+# 19. SIX-DAY DEVELOPMENT PLAN
+
+Organize implementation into six stages.
+
+### DAY 1 — Foundation and product design
+
+- Decide the product name and branding.
+- Set up Next.js and TypeScript.
+- Configure Tailwind CSS and UI components.
+- Build the landing page.
+- Create the navigation system.
+- Design the workload input experience.
+- Establish the database structure.
+- Create the initial GitHub repository.
+
+### DAY 2 — Workload input and AI intake
+
+- Implement multi-line workload management.
+- Add provider and model selection.
+- Add all required workload fields.
+- Implement validation.
+- Implement local persistence.
+- Integrate natural-language AI extraction.
+- Add JSON schema validation.
+- Implement manual fallback.
+- Save all prompts in PROMPTS.md.
+
+### DAY 3 — Pricing catalog and cost engine
+
+- Collect verified official model pricing.
+- Implement the model catalog.
+- Research and document model quality tiers.
+- Implement current expenditure calculations.
+- Implement downgrade recommendations.
+- Implement prompt caching.
+- Implement batch pricing.
+- Implement intelligent routing.
+- Implement committed-capacity discount.
+- Prevent double-counting.
+- Start automated tests.
+
+### DAY 4 — Results and report sharing
+
+- Build the results dashboard.
+- Implement financial summary cards.
+- Add workload breakdowns.
+- Add top-three model comparisons.
+- Build the optimization contribution chart.
+- Add high- and low-savings scenarios.
+- Implement unique public report URLs.
+- Implement dynamic Open Graph images.
+- Implement Twitter/X metadata.
+
+### DAY 5 — Backend, leads and engineering
+
+- Complete database integration.
+- Implement email capture.
+- Implement transactional email.
+- Add rate limiting.
+- Enforce the $5 daily LLM spend cap.
+- Add automated tests.
+- Configure GitHub Actions.
+- Improve accessibility.
+- Test mobile responsiveness.
+- Write engineering documentation.
+
+### DAY 6 — Finalization and submission
+
+- Perform end-to-end testing.
+- Fix critical bugs.
+- Verify pricing and benchmark sources.
+- Complete all required documentation.
+- Complete three real customer conversations and document them honestly.
+- Write GTM and unit economics.
+- Create screenshots.
+- Record a demo video.
+- Deploy the final application.
+- Verify the deployed URL.
+- Check GitHub Actions for green status.
+- Confirm that all required root-level files exist.
+- Prepare the final Google Form submission.
+
+Record actual work and progress in BUILD_LOG.md every day.
+
+Make meaningful commits on at least five distinct calendar days.
+
+---
+
+# 20. FINAL SUBMISSION CHECKLIST
+
+Before considering the application complete, verify every requirement below.
+
+### Product functionality
+
+- [ ] Six providers supported.
+- [ ] At least three model tiers per provider.
+- [ ] Multiple workload lines supported.
+- [ ] All required workload fields available.
+- [ ] Form state persists after reload.
+- [ ] Natural-language intake implemented.
+- [ ] AI output uses structured JSON.
+- [ ] AI output validated against a schema.
+- [ ] Inferred fields identified.
+- [ ] User can edit extracted information.
+- [ ] Manual fallback works when AI fails.
+- [ ] Deterministic cost engine implemented.
+- [ ] Model downgrade recommendations implemented.
+- [ ] Prompt caching calculations implemented.
+- [ ] Batch pricing calculations implemented.
+- [ ] Intelligent routing implemented.
+- [ ] 20% committed-capacity discount implemented.
+- [ ] Double-counting prevented.
+- [ ] Results dashboard completed.
+- [ ] Top-three model comparisons included.
+- [ ] Savings contribution chart included.
+- [ ] High-savings Meterline CTA included.
+- [ ] Low-savings price-alert signup included.
+- [ ] Email capture implemented.
+- [ ] Real database integration completed.
+- [ ] Transactional email implemented.
+- [ ] Rate limiting implemented.
+- [ ] Maximum input length enforced.
+- [ ] $5 daily LLM spend cap enforced.
+- [ ] Unique public report URLs generated.
+- [ ] Public reports exclude email and company name.
+- [ ] Dynamic Open Graph image implemented.
+- [ ] Twitter/X card metadata implemented.
+
+### Engineering
+
+- [ ] Public GitHub repository.
+- [ ] Live deployed application.
+- [ ] TypeScript used.
+- [ ] No exposed API secrets.
+- [ ] At least eight working automated tests.
+- [ ] At least five cost engine tests.
+- [ ] At least two AI validation tests.
+- [ ] Double-counting test included.
+- [ ] GitHub Actions configured.
+- [ ] Green CI checks on latest commit.
+- [ ] Commits on at least five distinct days.
+- [ ] Lighthouse performance score at least 85.
+- [ ] Lighthouse accessibility score at least 90.
+- [ ] Lighthouse best practices score at least 90.
+
+### Documentation
+
+- [ ] README.md.
+- [ ] ARCHITECTURE.md.
+- [ ] BUILD_LOG.md.
+- [ ] RETRO.md.
+- [ ] TESTS.md.
+- [ ] .github/workflows/ci.yml.
+- [ ] PRICING_SOURCES.md.
+- [ ] MODEL_TIERS.md.
+- [ ] PROMPTS.md.
+- [ ] GTM.md.
+- [ ] UNIT_ECONOMICS.md.
+- [ ] CUSTOMER_CONVERSATIONS.md.
+- [ ] LANDING_COPY.md.
+- [ ] METRICS.md.
+
+### Final submission
+
+Submit:
+1. Public GitHub repository URL.
+2. Live deployed application URL.
+3. All required documentation at the repository root.
+4. A completed Google Form response.
+
+All links must be publicly accessible where required.
+
+---
+
+# 21. IMPORTANT DEVELOPMENT INSTRUCTIONS
+
+Follow these instructions throughout development:
+
+1. Do not build only a visual prototype. All six MVP features must work end to end.
+
+2. Do not replace the deterministic cost engine with AI-generated calculations.
+
+3. Do not use fake pricing, fabricated benchmarks, or unsupported model recommendations.
+
+4. Do not double-count savings across optimization strategies.
+
+5. Do not expose API keys or sensitive lead information.
+
+6. Do not require registration before users can analyze their workloads.
+
+7. Do not ask for email before displaying results.
+
+8. Do not sacrifice accessibility, mobile responsiveness, or performance for visual design.
+
+9. Do not implement bonus features before the mandatory MVP is complete.
+
+10. Do not fabricate customer conversations, direct quotations, build logs, or development experiences.
+
+11. Do not create documentation that merely claims features work when they have not been implemented.
+
+12. Verify all calculations with automated tests.
+
+13. Keep the code modular, typed, readable, and maintainable.
+
+14. Document important assumptions and trade-offs.
+
+15. Make the deployed application fully functional, not dependent on localhost.
+
+16. Use official pricing pages and public benchmark sources, with actual verification dates.
+
+17. If a provider does not support a particular pricing optimization, disclose that limitation instead of inventing support.
+
+18. Keep the entire experience intuitive enough that a first-time visitor can generate a useful report without needing technical assistance.
+
+# FINAL OBJECTIVE
+
+Deliver a complete, professional, production-ready LLM Cost Optimizer that combines:
+
+- Excellent SaaS product design.
+- Accurate multi-provider LLM cost analysis.
+- Reliable AI-assisted workload extraction.
+- Deterministic optimization algorithms.
+- Transparent model recommendations.
+- Shareable financial reports.
+- Secure lead generation.
+- Strong engineering practices.
+- Real customer research.
+- Convincing go-to-market and unit economics.
+
+The finished product should feel like a real startup product that could be launched publicly, not a student assignment dashboard.
+
+Prioritize correctness, transparency, reliability, usability, and thoughtful product decisions.
+
+Build the complete MVP first, verify every requirement, and only then consider bonus features.

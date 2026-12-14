@@ -1,0 +1,123 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 8 && id.size() <= 64 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isValidPublicReport(data, reportId) {
+      return data.keys().hasAll([
+          'id',
+          'title',
+          'catalogVersion',
+          'routingSimplePct',
+          'originalMonthlySpend',
+          'optimizedMonthlySpend',
+          'monthlySavings',
+          'annualSavings',
+          'savingsPercentage',
+          'committedCapacityMonthlySavings',
+          'workloads',
+          'reportPayload',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'title',
+          'catalogVersion',
+          'routingSimplePct',
+          'originalMonthlySpend',
+          'optimizedMonthlySpend',
+          'monthlySavings',
+          'annualSavings',
+          'savingsPercentage',
+          'committedCapacityMonthlySavings',
+          'workloads',
+          'reportPayload',
+          'createdAt'
+        ])
+        && data.id == reportId
+        && isValidId(data.id)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 140
+        && data.catalogVersion is string && data.catalogVersion.size() >= 1 && data.catalogVersion.size() <= 40
+        && data.routingSimplePct is number && data.routingSimplePct >= 0 && data.routingSimplePct <= 100
+        && data.originalMonthlySpend is number && data.originalMonthlySpend >= 0
+        && data.optimizedMonthlySpend is number && data.optimizedMonthlySpend >= 0
+        && data.monthlySavings is number && data.monthlySavings >= 0
+        && data.annualSavings is number && data.annualSavings >= 0
+        && data.savingsPercentage is number && data.savingsPercentage >= 0 && data.savingsPercentage <= 100
+        && data.committedCapacityMonthlySavings is number && data.committedCapacityMonthlySavings >= 0
+        && data.workloads is list && data.workloads.size() >= 1 && data.workloads.size() <= 20
+        && data.workloads[0] is map
+        && data.reportPayload is map
+        && data.createdAt == request.time;
+    }
+
+    function isValidLead(data, leadId) {
+      return data.keys().hasAll([
+          'id',
+          'reportId',
+          'email',
+          'priceAlertsOptIn',
+          'consultationRequested',
+          'consentAccepted',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'reportId',
+          'email',
+          'companyName',
+          'jobRole',
+          'spendingBand',
+          'priceAlertsOptIn',
+          'consultationRequested',
+          'consentAccepted',
+          'createdAt'
+        ])
+        && data.id == leadId
+        && isValidId(data.id)
+        && isValidId(data.reportId)
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 254
+        && data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && (!('companyName' in data) || (data.companyName is string && data.companyName.size() <= 120))
+        && (!('jobRole' in data) || (data.jobRole is string && data.jobRole.size() <= 100))
+        && (!('spendingBand' in data) || (data.spendingBand is string && data.spendingBand.size() <= 60))
+        && data.priceAlertsOptIn is bool
+        && data.consultationRequested is bool
+        && data.consentAccepted == true
+        && data.createdAt == request.time
+        && exists(/databases/$(database)/documents/public_reports/$(data.reportId));
+    }
+
+    // Connectivity probe document
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+      allow list, write: if false;
+    }
+
+    // Shareable public cost reports (no PII permitted, non-listable, immutable)
+    match /public_reports/{reportId} {
+      allow get: if isValidId(reportId);
+      allow list: if false;
+      allow create: if isValidId(reportId) && isValidPublicReport(incoming(), reportId);
+      allow update, delete: if false;
+    }
+
+    // Private lead submissions (strictly write-only from client, zero client reads)
+    match /leads/{leadId} {
+      allow create: if isValidId(leadId) && isValidLead(incoming(), leadId);
+      allow read, update, delete: if false;
+    }
+  }
+}
